@@ -68,6 +68,7 @@ CREATE TABLE IF NOT EXISTS read_statuses (
     user_id UUID NOT NULL,
     channel_id UUID NOT NULL,
     last_read_at TIMESTAMPTZ NOT NULL,
+    notification_enabled boolean NOT NULL,
     CONSTRAINT uk_read_statuses_user_channel UNIQUE (user_id, channel_id),
     CONSTRAINT fk_read_statuses_user
         FOREIGN KEY (user_id)
@@ -90,5 +91,17 @@ CREATE TABLE IF NOT EXISTS message_attachments (
     CONSTRAINT fk_message_attachments_binary_content
         FOREIGN KEY (attachment_id)
         REFERENCES binary_contents (id)
+        ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS notifications (
+    id UUID PRIMARY KEY,
+    created_at TIMESTAMPTZ NOT NULL,
+    receiver_id UUID NOT NULL,
+    title VARCHAR(255) NOT NULL,
+    content TEXT NOT NULL,
+    CONSTRAINT fk_notifications_receiver
+        FOREIGN KEY (receiver_id)
+        REFERENCES users (id)
         ON DELETE CASCADE
 );

@@ -1,0 +1,29 @@
+package com.sprint.mission.discodeit.notification.adapter.event;
+
+import com.sprint.mission.discodeit.message.domain.event.MessageCreatedEvent;
+import com.sprint.mission.discodeit.notification.application.NotificationUseCase;
+import com.sprint.mission.discodeit.user.domain.event.RoleUpdatedEvent;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.event.TransactionPhase;
+import org.springframework.transaction.event.TransactionalEventListener;
+
+@RequiredArgsConstructor
+@Component
+public class NotificationRequiredEventListener {
+  private final NotificationUseCase notificationUseCase;
+
+  @Transactional(propagation= Propagation.REQUIRES_NEW)
+  @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+  public void on(MessageCreatedEvent event) {
+    notificationUseCase.createForMessage(event.messageId());
+  }
+
+  @Transactional(propagation= Propagation.REQUIRES_NEW)
+  @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+  public void on(RoleUpdatedEvent event) {
+    notificationUseCase.createForUserRole(event.userId(), event.prevRole(), event.postRole());
+  }
+}

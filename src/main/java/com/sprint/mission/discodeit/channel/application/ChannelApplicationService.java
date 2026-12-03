@@ -78,7 +78,7 @@ public class ChannelApplicationService {
 
         Instant lastReadAt = Instant.now();     // 채널 생성 시점 - 낫널
         List<ReadStatus> readStatuses = userList.stream()
-            .map(user -> ReadStatus.init(user, saved, lastReadAt)
+            .map(user -> ReadStatus.init(user, saved, lastReadAt, saved.isPrivate())
             )
             .toList();
 
