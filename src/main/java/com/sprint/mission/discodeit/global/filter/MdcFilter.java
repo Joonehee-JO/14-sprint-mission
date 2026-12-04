@@ -16,14 +16,14 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class MdcFilter extends OncePerRequestFilter {
 
-    @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
-        FilterChain filterChain) throws ServletException, IOException {
-        MDC.put("requestId", UUID.randomUUID().toString());
-        try {
-            filterChain.doFilter(request, response);
-        } finally {
-            MDC.remove("requestId");
-        }
+  @Override
+  protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
+    FilterChain filterChain) throws ServletException, IOException {
+    MDC.put("requestId", UUID.randomUUID().toString());
+    try {
+        filterChain.doFilter(request, response);
+    } finally {
+        MDC.remove("requestId");
     }
+  }
 }

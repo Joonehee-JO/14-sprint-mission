@@ -7,6 +7,7 @@ import com.sprint.mission.discodeit.global.exception.CustomException;
 import com.sprint.mission.discodeit.storage.BinaryContentStorage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +21,7 @@ public class BinaryContentEventListener {
   private final BinaryContentRepository binaryContentRepository;
   private final BinaryContentStorage fileStorage;
 
+  @Async
   @Transactional(propagation = Propagation.REQUIRES_NEW)
   @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
   public void storeFile(BinaryContentCreatedEvent event) {
