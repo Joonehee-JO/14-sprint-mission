@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.notification.adapter.event;
 
+import com.sprint.mission.discodeit.binarycontent.application.BinaryContentUploadFailedEvent;
 import com.sprint.mission.discodeit.message.domain.event.MessageCreatedEvent;
 import com.sprint.mission.discodeit.notification.application.NotificationUseCase;
 import com.sprint.mission.discodeit.user.domain.event.RoleUpdatedEvent;
@@ -28,5 +29,12 @@ public class NotificationRequiredEventListener {
   @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
   public void on(RoleUpdatedEvent event) {
     notificationUseCase.createForUserRole(event.userId(), event.prevRole(), event.postRole());
+  }
+
+  @Async
+  @Transactional(propagation= Propagation.REQUIRES_NEW)
+  @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+  public void on(BinaryContentUploadFailedEvent event) {
+    notificationUseCase.createForBinaryContentUploadFail(event.requestId(), event.binaryContentId(), event.errorMessage());
   }
 }

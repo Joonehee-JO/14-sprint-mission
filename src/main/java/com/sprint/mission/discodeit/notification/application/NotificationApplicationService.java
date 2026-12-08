@@ -8,6 +8,7 @@ import com.sprint.mission.discodeit.notification.domain.Notification;
 import com.sprint.mission.discodeit.readstatus.domain.entity.ReadStatus;
 import com.sprint.mission.discodeit.readstatus.domain.repository.ReadStatusRepository;
 import com.sprint.mission.discodeit.user.domain.entity.Role;
+import com.sprint.mission.discodeit.user.domain.entity.User;
 import com.sprint.mission.discodeit.user.domain.repository.UserRepository;
 import java.util.List;
 import java.util.UUID;
@@ -42,6 +43,20 @@ public class NotificationApplicationService implements NotificationUseCase{
 
     Notification notification = Notification.init(userId, title, content);
     notificationCommandPort.save(notification );
+  }
+
+  @Transactional
+  @Override
+  public void createForBinaryContentUploadFail(String requestId, UUID binaryContentId,
+      String errorMessage) {
+    List<User> allByRole = userRepository.findAllByRole(Role.ADMIN);
+    String title = "S3 업로드가 실패하엿습니다.";
+    String content = "Request Id = " + requestId + "\nBinaryContentId = " + binaryContentId + "\nErrorMessage = " + errorMessage;
+    List<Notification> notificationList = allByRole.stream()
+        .map(user -> Notification.init(user.getId(), title, content))
+        .toList();
+
+    notificationCommandPort.saveAll(notificationList);
   }
 
   private List<Notification> toNotifications(Message message, List<ReadStatus> statusList) {
