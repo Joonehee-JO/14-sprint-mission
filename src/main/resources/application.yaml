@@ -10,6 +10,11 @@ spring:
   profiles:
     default: dev
 
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=100,expireAfterAccess=600s,recordStats
+
   servlet:
     multipart:
       max-file-size: 20MB
