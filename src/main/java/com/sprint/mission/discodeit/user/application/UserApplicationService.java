@@ -27,7 +27,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.access.prepost.PreAuthorize;
+import com.sprint.mission.discodeit.global.annotation.FreshRole;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -147,7 +147,7 @@ public class UserApplicationService {
     }
 
     @Transactional
-    @PreAuthorize("hasRole('ADMIN')")
+    @FreshRole("ADMIN")
     public UserResponseDTO updateUserRole(UserRoleUpdateRequestDTO request){
       User user = userRepository.getByIdOrThrow(request.userId());
       Role prevRole = user.getRole();

@@ -32,7 +32,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.security.access.prepost.PreAuthorize;
+import com.sprint.mission.discodeit.global.annotation.FreshRole;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -48,7 +48,7 @@ public class ChannelApplicationService {
     private final UserMapper userMapper;
 
     @CacheEvict(cacheNames = "channelsByUser", allEntries = true)
-    @PreAuthorize("hasRole('CHANNEL_MANAGER')")
+    @FreshRole("CHANNEL_MANAGER")
     public ChannelResponseDTO makePublicChannel(ChannelPublicCreateRequestDTO request) {
         Channel channel = Channel.init(
             request.name(),
@@ -93,7 +93,7 @@ public class ChannelApplicationService {
     }
 
     @CacheEvict(cacheNames = "channelsByUser", allEntries = true)
-    @PreAuthorize("hasRole('CHANNEL_MANAGER')")
+    @FreshRole("CHANNEL_MANAGER")
     public void deleteChannel(UUID channelId){
         Channel channel = channelRepository.getByIdOrThrow(channelId);
         channelRepository.delete(channel);
@@ -140,7 +140,7 @@ public class ChannelApplicationService {
 
     @CacheEvict(cacheNames = "channelsByUser", allEntries = true)
     @Transactional
-    @PreAuthorize("hasRole('CHANNEL_MANAGER')")
+    @FreshRole("CHANNEL_MANAGER")
     public ChannelResponseDTO updateChannel(UUID channelId, ChannelUpdateRequestDTO request) {
         Channel channel = channelRepository.getByIdOrThrow(channelId);
         channel.updateChannelNameAndDescription(request.newName(), request.newDescription());
